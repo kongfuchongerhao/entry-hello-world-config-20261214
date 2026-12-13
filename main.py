@@ -1,21 +1,15 @@
-"""One-line excuse for a 400-line config file that prints Hello World.
+"""One-line excuse for a 400-line config that prints Hello World."""
 
-Rebuilt identically on the fleet manager machine for submission; the original
-build session ran on a teammate machine and is declared as a bundle gap.
-"""
-
-import os
-
-LINE = "The 400 lines aren't for Hello World; they're so Hello World can find its way home in production."
+EXCUSE = (
+    "The config is 400 lines because Hello World demanded a raise, "
+    "a corner office, and weekends off."
+)
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 200 and "\n" not in LINE
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(LINE)
+    print(EXCUSE)
+    with open("entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(EXCUSE + "\n")
 
 
 if __name__ == "__main__":
