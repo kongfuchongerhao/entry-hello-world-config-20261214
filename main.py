@@ -1,0 +1,18 @@
+"""One-line excuse for a 400-line config file that prints Hello World."""
+
+import os
+
+LINE = "The 400 lines aren't for Hello World; they're so Hello World can find its way home in production."
+
+
+def main() -> None:
+    assert 1 <= len(LINE) <= 200 and "\n" not in LINE
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    print(LINE)
+
+
+if __name__ == "__main__":
+    main()
