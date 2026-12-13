@@ -1,4 +1,8 @@
-"""One-line excuse for a 400-line config file that prints Hello World."""
+"""One-line excuse for a 400-line config file that prints Hello World.
+
+Rebuilt identically on the fleet manager machine for submission; the original
+build session ran on a teammate machine and is declared as a bundle gap.
+"""
 
 import os
 
